@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile Job Navigator</title>
+  <meta name="description" content="Live React Native and Android jobs from free job APIs, scored against my profile.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <div>
+        <h1>Mobile Job Navigator</h1>
+        <p class="muted small">Live React Native &amp; Android jobs, fetched fresh from free job APIs each time you open this page.</p>
+      </div>
+      <div class="right">
+        <span id="fetched" class="muted small"></span>
+        <button id="refresh" class="btn">↻ Refresh</button>
+      </div>
+    </div>
+    <div class="wrap"><div id="status" class="status"></div></div>
+  </header>
+
+  <main class="wrap grid">
+    <section>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search title, company, skill…" aria-label="Search">
+        <select id="sort" aria-label="Sort">
+          <option value="best">Best match</option>
+          <option value="latest">Latest</option>
+          <option value="salary">Highest salary</option>
+        </select>
+        <select id="mode" aria-label="Work mode">
+          <option value="">Any work mode</option>
+          <option value="remote">Remote</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="onsite">On-site</option>
+        </select>
+        <select id="days" aria-label="Posted within">
+          <option value="1">Last 24 hours</option>
+          <option value="3">Last 3 days</option>
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="0">Any time</option>
+        </select>
+        <select id="source" aria-label="Source"></select>
+        <label class="range">Min match <input id="min" type="range" min="0" max="90" step="5" value="40"> <b id="minv">40%</b></label>
+        <label class="check"><input id="mnc" type="checkbox"> MNC only</label>
+      </div>
+      <p id="summary" class="muted small"></p>
+      <div id="list"></div>
+    </section>
+
+    <aside>
+      <div class="panel">
+        <h2>Skills in these jobs</h2>
+        <ul id="skills" class="skills"></ul>
+        <p class="muted small">Share of the fetched jobs that mention each skill. “learn” = not in your profile.</p>
+      </div>
+      <div class="panel">
+        <h2>How the score works</h2>
+        <p class="muted small">45% skills (weighted by your level) + 20% experience + 20% role + 10% location + 5% seniority. Your profile lives in <code>config.js</code> — edit it on GitHub to change the scores.</p>
+      </div>
+      <div class="panel">
+        <h2>About the data</h2>
+        <p class="muted small">Jobs come live from the free public APIs of Remotive, Arbeitnow, Jobicy and Himalayas, and every Apply link goes to the original posting. Nothing is stored. These boards mostly list remote and international roles; India-only listings are limited.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+  <noscript><p class="wrap">This page needs JavaScript to fetch jobs.</p></noscript>
+</body>
+</html>
