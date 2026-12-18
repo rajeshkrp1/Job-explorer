@@ -16,13 +16,10 @@ A single page that fetches **live** React Native and Android jobs from free publ
 
 ## Deploy on GitHub Pages
 
-1. On github.com, click **+ → New repository**. Name it, e.g., `job-navigator`. Choose **Public** (Pages is free for public repos) and click **Create repository**.
-2. On the new repo page, click **uploading an existing file**. Drag in **all the files inside this folder** (not the folder itself) and click **Commit changes**.
-   - `.nojekyll` is a hidden file. Show hidden files with Windows File Explorer → View → Hidden items, or **Cmd + Shift + .** on Mac. If it won't upload, use **Add file → Create new file**, name it `.nojekyll`, leave it empty and commit.
-3. Go to **Settings → Pages**. Under **Build and deployment**, set Source to **Deploy from a branch**, Branch to **main** and folder to **/ (root)**, then click **Save**.
-4. Wait 1–2 minutes and refresh the Settings → Pages screen. Your link appears there: `https://<your-username>.github.io/job-navigator/`
-
-That's all. There are no environment variables or secrets to set.
+1. On github.com, click **+ → New repository**. Name it, e.g., `job-navigator`. Choose **Public**, then **Create repository**.
+2. Click **uploading an existing file**, drag in **all the files inside this folder**, then **Commit changes**. (`.nojekyll` is hidden. If it won't upload, create an empty file with that name.)
+3. Go to **Settings → Pages → Deploy from a branch → main → / (root) → Save**.
+4. After 1–2 minutes your link appears there: `https://<your-username>.github.io/job-navigator/`
 
 ## Update your profile
 
@@ -30,8 +27,8 @@ Open `config.js` on GitHub, click the ✏️ pencil icon, change the skill level
 
 ## How it works
 
-- **Every page load**, and every **↻ Refresh** click, calls the four APIs directly from your browser with caching turned off.
-- The chips under the title show each source's result: green with a job count, or red if it failed. Hover over a red chip to see the reason. One failing source never breaks the page.
+- **Every page load**, and every **↻ Refresh** click, calls the four APIs directly from your browser with caching off. The chips show each source's result; hover over a red one to see why it failed.
+- **⭐ Recommended for me** (tick box) shows only jobs with match ≥ 65%, a mobile-focused role, the right seniority (no junior or intern roles) and experience that fits. **MNC only** shows your target companies. You can tick both.
 - Jobs posted on more than one board appear once.
 - **Match score** = 45% skills (weighted by your level) + 20% experience + 20% role + 10% location + 5% seniority. Click **Why this match** on any job to see the reasons.
 - **Apply** opens the original posting on the job board.
@@ -40,7 +37,7 @@ Open `config.js` on GitHub, click the ✏️ pencil icon, change the skill level
 
 - These free APIs mostly list **remote and international** jobs. India-only office roles from Naukri, LinkedIn and similar sites aren't available, because those sites have no free public API.
 - Remotive shows listings with a 24-hour delay. Jobicy and Himalayas ask you not to call them too often, so avoid pressing Refresh repeatedly.
-- A source can stop allowing browser requests or change its format at any time. If one stays red, the rest of the page keeps working.
+- A source can block browser requests or change its format at any time. If one stays red, the rest of the page keeps working.
 
 ## Run it on your computer (optional)
 

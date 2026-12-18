@@ -77,6 +77,9 @@ async function load() {
 }
 
 // ── Filters + list ──────────────────────────────────────────────────
+// "Recommended for me": a strong overall match, a mobile-focused role, the right seniority, and experience that fits.
+const isRecommended = (j) => j.match.overall >= 65 && j.match.role >= 85 && j.match.seniority >= 60 && j.match.experience >= 45;
+
 function filtered() {
   const q = $("#q").value.trim().toLowerCase();
   const mode = $("#mode").value;
@@ -84,6 +87,7 @@ function filtered() {
   const days = Number($("#days").value);
   const src = $("#source").value;
   const mncOnly = $("#mnc").checked;
+  const recOnly = $("#rec").checked;
   const now = Date.now();
   let list = jobs.filter((j) =>
     (!q || `${j.title} ${j.company} ${j.location} ${j.skills.join(" ")}`.toLowerCase().includes(q)) &&
@@ -91,7 +95,8 @@ function filtered() {
     j.match.overall >= min &&
     (!days || !j.posted_at || now - new Date(j.posted_at) <= days * 8.64e7) &&
     (!src || j.source === src) &&
-    (!mncOnly || j.mnc));
+    (!mncOnly || j.mnc) &&
+    (!recOnly || isRecommended(j)));
   const sort = $("#sort").value;
   const date = (j) => (j.posted_at ? new Date(j.posted_at).getTime() : 0);
   if (sort === "latest") list.sort((a, b) => date(b) - date(a));
@@ -138,10 +143,12 @@ function card(j) {
 
 function render() {
   const list = filtered();
-  $("#summary").textContent = `${list.length} of ${jobs.length} relevant jobs`;
+  const rec = $("#rec").checked;
+  $("#reccount").textContent = jobs.filter(isRecommended).length;
+  $("#summary").textContent = `${list.length} of ${jobs.length} relevant jobs` + (rec ? " · recommended = match ≥ 65%, mobile-focused role, right seniority and experience" : "");
   $("#list").innerHTML = list.length
     ? list.slice(0, shown).map(card).join("") + (list.length > shown ? `<button id="more" class="btn">Show more (${list.length - shown} left)</button>` : "")
-    : `<div class="empty">No jobs match these filters. Try a lower minimum match or a longer date range.</div>`;
+    : `<div class="empty">${rec ? "No strong matches right now. Untick <b>Recommended for me</b> or lower the minimum match." : "No jobs match these filters. Try a lower minimum match or a longer date range."}</div>`;
   $("#more")?.addEventListener("click", () => { shown += PAGE; render(); });
 }
 
@@ -156,7 +163,7 @@ function renderSkills() {
     : "<li class='muted'>No data</li>";
 }
 
-["#q", "#mode", "#min", "#days", "#source", "#sort", "#mnc"].forEach((id) => $(id).addEventListener("input", () => { shown = PAGE; render(); }));
+["#q", "#mode", "#min", "#days", "#source", "#sort", "#mnc", "#rec"].forEach((id) => $(id).addEventListener("input", () => { shown = PAGE; render(); }));
 $("#min").addEventListener("input", () => ($("#minv").textContent = `${$("#min").value}%`));
 $("#refresh").addEventListener("click", load);
 $("#source").innerHTML = '<option value="">All sources</option>' + SOURCES.map((s) => `<option value="${s.id}">${s.name}</option>`).join("");
