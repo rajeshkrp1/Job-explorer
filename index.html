@@ -3,30 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mobile Job Navigator</title>
-  <meta name="description" content="Live React Native and Android jobs from free job APIs, scored against my profile.">
+  <title>Job Navigator — Android · React Native · React JS</title>
+  <meta name="description" content="Live Android, React Native and React JS jobs from free job APIs, scored against my profile.">
   <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="wrap head">
-      <div>
-        <h1>Mobile Job Navigator</h1>
-        <p class="muted small">Live React Native &amp; Android jobs, fetched fresh from free job APIs each time you open this page.</p>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">◆</div>
+          <div>
+            <h1>Job Navigator</h1>
+            <p>Live jobs from free job APIs, scored against your profile.</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <span id="fetched" class="fetched"></span>
+          <button id="refresh" class="btn glass">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            Refresh
+          </button>
+        </div>
       </div>
-      <div class="right">
-        <span id="fetched" class="muted small"></span>
-        <button id="refresh" class="btn">↻ Refresh</button>
-      </div>
+
+      <nav class="cats" role="tablist" aria-label="Job category">
+        <button role="tab" data-cat="android">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.6 9.48 19.4 6.3a.4.4 0 0 0-.7-.4l-1.84 3.2A11 11 0 0 0 12 8.1c-1.74 0-3.38.37-4.86 1L5.3 5.9a.4.4 0 0 0-.7.4L6.4 9.48A10.3 10.3 0 0 0 1 18h22a10.3 10.3 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg>
+          <span>Android</span><small></small>
+        </button>
+        <button role="tab" data-cat="react-native">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><circle cx="12" cy="11" r="1.6" fill="currentColor"/><ellipse cx="12" cy="11" rx="4.2" ry="1.7"/><ellipse cx="12" cy="11" rx="4.2" ry="1.7" transform="rotate(60 12 11)"/><ellipse cx="12" cy="11" rx="4.2" ry="1.7" transform="rotate(120 12 11)"/></svg>
+          <span>React Native</span><small></small>
+        </button>
+        <button role="tab" data-cat="react-js">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+          <span>React JS</span><small></small>
+        </button>
+      </nav>
     </div>
-    <div class="wrap"><div id="status" class="status"></div></div>
   </header>
 
-  <main class="wrap grid">
+  <section class="wrap stats" id="stats" aria-label="Summary">
+    <div class="stat"><span>Jobs found</span><b id="s-total">–</b><em id="s-total-sub">&nbsp;</em></div>
+    <div class="stat"><span>Strong matches</span><b id="s-strong">–</b><em>75%+ match</em></div>
+    <div class="stat"><span>Remote</span><b id="s-remote">–</b><em>of jobs found</em></div>
+    <div class="stat"><span>Posted in 24h</span><b id="s-new">–</b><em>fresh openings</em></div>
+  </section>
+
+  <main class="wrap layout">
     <section>
-      <div class="filters">
-        <input id="q" type="search" placeholder="Search title, company, skill…" aria-label="Search">
+      <div class="toolbar">
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search title, company or skill" aria-label="Search">
+        </div>
         <select id="sort" aria-label="Sort">
           <option value="best">Best match</option>
           <option value="latest">Latest</option>
@@ -46,30 +81,38 @@
           <option value="0">Any time</option>
         </select>
         <select id="source" aria-label="Source"></select>
-        <label class="range">Min match <input id="min" type="range" min="0" max="90" step="5" value="40"> <b id="minv">40%</b></label>
-        <label class="check"><input id="mnc" type="checkbox"> MNC only</label>
-        <label class="check rec"><input id="rec" type="checkbox"> ⭐ Recommended for me <b id="reccount"></b></label>
+        <label class="range">Min match <input id="min" type="range" min="0" max="90" step="5" value="0"> <b id="minv">0%</b></label>
+        <label class="toggle"><input id="mnc" type="checkbox"><span></span> MNC only</label>
       </div>
-      <p id="summary" class="muted small"></p>
+      <div class="listhead"><p id="summary"></p></div>
       <div id="list"></div>
     </section>
 
     <aside>
       <div class="panel">
-        <h2>Skills in these jobs</h2>
+        <h2>Sources</h2>
+        <ul id="status" class="sources"></ul>
+      </div>
+      <div class="panel">
+        <h2>Skills in demand <small id="skills-cat"></small></h2>
         <ul id="skills" class="skills"></ul>
-        <p class="muted small">Share of the fetched jobs that mention each skill. “learn” = not in your profile.</p>
+        <p class="note"><span class="have">●</span> in your profile &nbsp; <span class="gap">●</span> worth learning</p>
       </div>
       <div class="panel">
         <h2>How the score works</h2>
-        <p class="muted small">45% skills (weighted by your level) + 20% experience + 20% role + 10% location + 5% seniority. Your profile lives in <code>config.js</code> — edit it on GitHub to change the scores.</p>
-      </div>
-      <div class="panel">
-        <h2>About the data</h2>
-        <p class="muted small">Jobs come live from the free public APIs of Remotive, Arbeitnow, Jobicy and Himalayas, and every Apply link goes to the original posting. Nothing is stored. “Recommended for me” = match ≥ 65%, a mobile-focused role, the right seniority and experience that fits. These boards mostly list remote and international roles; India-only listings are limited.</p>
+        <div class="weights">
+          <div><b style="--w:45%"></b><span>Skills</span><em>45%</em></div>
+          <div><b style="--w:20%"></b><span>Experience</span><em>20%</em></div>
+          <div><b style="--w:20%"></b><span>Role</span><em>20%</em></div>
+          <div><b style="--w:10%"></b><span>Location</span><em>10%</em></div>
+          <div><b style="--w:5%"></b><span>Seniority</span><em>5%</em></div>
+        </div>
+        <p class="note">Edit <code>config.js</code> on GitHub to change your skills, levels and target roles.</p>
       </div>
     </aside>
   </main>
+
+  <footer class="wrap foot-note">Jobs load live from Remotive, Arbeitnow, Jobicy and Himalayas every time this page opens. Nothing is stored, and every Apply link goes to the original posting.</footer>
 
   <script type="module" src="app.js"></script>
   <noscript><p class="wrap">This page needs JavaScript to fetch jobs.</p></noscript>

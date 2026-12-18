@@ -1,6 +1,6 @@
-# Mobile Job Navigator
+# Job Navigator — Android · React Native · React JS
 
-A single page that fetches **live** React Native and Android jobs from free public job APIs every time it opens, and scores each one against your profile. There's no database, no server, no login, and no API keys. It runs on **GitHub Pages**.
+A single page that fetches **live** Android, React Native or React JS jobs (pick one at the top) from free public job APIs every time it opens, and scores each one against your profile. There's no database, no server, no login, and no API keys. It runs on **GitHub Pages**.
 
 ## Files
 
@@ -11,7 +11,7 @@ A single page that fetches **live** React Native and Android jobs from free publ
 | `app.js` | Fetches the jobs, removes duplicates, filters, sorts and displays them |
 | `sources.js` | The four free job APIs: Remotive, Arbeitnow, Jobicy, Himalayas |
 | `core.js` | Skill detection and the match-score formula |
-| `config.js` | **Your profile**: years, roles, locations, skills and levels. Edit this file. |
+| `config.js` | **Your profile**: years, target roles per category, locations, skills and levels. Edit this file. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 ## Deploy on GitHub Pages
@@ -28,7 +28,7 @@ Open `config.js` on GitHub, click the ✏️ pencil icon, change the skill level
 ## How it works
 
 - **Every page load**, and every **↻ Refresh** click, calls the four APIs directly from your browser with caching off. The chips show each source's result; hover over a red one to see why it failed.
-- **⭐ Recommended for me** (tick box) shows only jobs with match ≥ 65%, a mobile-focused role, the right seniority (no junior or intern roles) and experience that fits. **MNC only** shows your target companies. You can tick both.
+- **Categories:** choose **Android**, **React Native** or **React JS** at the top. Each one shows only that kind of job and scores it against the target roles for that category in `config.js`. The link remembers your choice (e.g. `…/#react-js`).
 - Jobs posted on more than one board appear once.
 - **Match score** = 45% skills (weighted by your level) + 20% experience + 20% role + 10% location + 5% seniority. Click **Why this match** on any job to see the reasons.
 - **Apply** opens the original posting on the job board.

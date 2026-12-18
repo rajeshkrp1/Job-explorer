@@ -235,9 +235,10 @@ export function computeMatch(job, profile) {
   const t = normalizeTitle(job.title);
   const targets = (profile.roles || []).map(normalizeTitle).filter(Boolean);
   let role = 15, roleNote = "Role is outside your mobile focus";
+  const core = profile.coreTerms ?? CORE_ROLE, adj = profile.adjTerms ?? ADJ_ROLE;
   if (targets.some((r) => t.includes(r) || r.includes(t))) { role = 100; roleNote = "Title matches one of your target roles"; }
-  else if (CORE_ROLE.some((k) => t.includes(k))) { role = 85; roleNote = "Mobile-focused role"; }
-  else if (ADJ_ROLE.some((k) => t.includes(k))) { role = 45; roleNote = "Adjacent role (web / general software)"; }
+  else if (core.some((k) => t.includes(k))) { role = 85; roleNote = `Core ${profile.categoryLabel ?? "mobile"} role`; }
+  else if (adj.some((k) => t.includes(k))) { role = 45; roleNote = "Adjacent role"; }
 
   const loc = String(job.location || "").toLowerCase();
   const modes = profile.modes || [];
@@ -298,4 +299,46 @@ export function mncFor(company) {
   const n = normalizeCompany(company);
   if (!n) return undefined;
   return MNCS.find((m) => m.aliases.some((a) => n === a || n.startsWith(a + " ")));
+}
+
+// ── Categories (Android / React Native / React JS) ───────────────────
+const REACT_WEB = /\breact(?:\.js|js)?\b(?![- ]?native)/;
+export const isEngTitle = (title) => ENG.test(title) && !NON_ENG.test(title);
+
+export const CATEGORIES = {
+  android: {
+    label: "Android",
+    queries: ["android", "kotlin"],
+    coreTerms: ["android", "kotlin", "mobile"],
+    adjTerms: ["react native", "flutter", "ios", "software engineer", "app developer"],
+    test(t, b) {
+      if (/react[- ]?native|flutter/.test(t)) return false;
+      return /\b(android|kotlin)\b/.test(t) || (/\b(mobile|app|software)\b/.test(t) && /\b(android sdk|jetpack compose|kotlin)\b/.test(b));
+    },
+  },
+  "react-native": {
+    label: "React Native",
+    queries: ["react native", "mobile developer"],
+    coreTerms: ["react native", "mobile", "cross platform"],
+    adjTerms: ["android", "ios", "react", "frontend", "software engineer"],
+    test(t, b) {
+      return /react[- ]?native/.test(t) || (/\b(mobile|app|software|full[- ]?stack|frontend|front[- ]end)\b/.test(t) && /react[- ]?native/.test(b));
+    },
+  },
+  "react-js": {
+    label: "React JS",
+    queries: ["react", "frontend"],
+    coreTerms: ["react", "frontend", "front end", "front-end", "ui engineer"],
+    adjTerms: ["full stack", "fullstack", "javascript", "typescript", "web", "software engineer"],
+    test(t, b) {
+      if (/react[- ]?native|\b(android|ios|mobile)\b/.test(t)) return false;
+      return REACT_WEB.test(t) || (/\b(front[- ]?end|ui engineer|web developer|web engineer|full[- ]?stack|software)\b/.test(t) && REACT_WEB.test(b));
+    },
+  },
+};
+
+export function inCategory(job, cat) {
+  const c = CATEGORIES[cat];
+  const t = String(job.title || "").toLowerCase();
+  return Boolean(c) && isEngTitle(t) && c.test(t, job.body || "");
 }
